@@ -1,0 +1,15 @@
+baseURL: https://sam-andaluri.github.io/blog/
+title: Sam Andaluri's Blog
+theme: PaperMod
+locale: en-US
+
+params:
+  defaultTheme: auto
+  ShowToc: true
+  ShowCodeCopyButtons: true
+
+menu:
+  main:
+    - name: Portfolio
+      url: https://sam-andaluri.github.io/
+      weight: 10
