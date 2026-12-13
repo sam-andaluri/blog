@@ -1,46 +1,44 @@
 ---
 date: '2026-12-12T06:47:29-05:00'
-draft: true
 title: 'Futures for GPU-hours: what would they do for buyers and providers?'
 ---
 
-In August 2026, CME Group announced plans for futures contracts tied to the hourly rental prices of NVIDIA H100 and B200 GPUs. If you rent GPUs, you already know what a reservation buys you: access to a particular cluster for a particular period. What would buying a *future* get you? [CME announcement](https://investor.cmegroup.com/news-releases/news-release-details/cme-group-and-silicon-data-launch-compute-futures-october-5)
+In August 2026, CME announced plans for futures contracts tied to H100 and B200 rental prices. If you run an AI lab, you may know how much compute a job needs weeks before the data is ready. If you run a cloud, you may have already paid for the cluster while its next customer is still deciding whether to book. CME’s proposal would let either side hedge the rental rate on hours it expects to trade. The lab would still need a cluster, and the cloud would still need a customer. [CME announcement](https://investor.cmegroup.com/news-releases/news-release-details/cme-group-and-silicon-data-launch-compute-futures-october-5)
 
-For a team planning a training run, the appeal is a chance to protect its budget while the booking date is still open. For a provider, it is a chance to protect the rental rate on hours it expects to sell.
+## A futures contract gives the buyer and the provider opposite sides of a price change
 
-A futures contract lets a buyer and a seller agree on a price today for a specified quantity at a future date. Consider a flour mill that needs wheat at harvest. A higher harvest price means a higher bill for the mill and more revenue for the farmer. A lower price helps the mill and costs the farmer revenue.
+Consider a Kansas wheat farmer and a flour mill. A lower harvest price cuts the farmer’s revenue. The farmer can sell wheat futures today. If futures prices fall, the gain helps cover the lower price received for the crop. The mill can buy futures because a higher wheat price raises its costs. Each gives up some benefit when prices move in its favor. Using a financial position to offset a price change in the business is called *hedging*. [CFTC wheat example](https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/economicpurpose.html)
 
-The mill can buy futures. If the price increases, the mill gains on the contract, which helps pay the higher wheat bill. The farmer can sell futures. If the price decreases, the gain on the contract offsets some of the lost crop revenue. Each also accepts a loss on the contract when the price moves in its favor. Using a contract to offset a price change in this way is called *hedging*.
+For GPU rentals, the lab is in the mill’s position and the cloud provider is in the farmer’s. Under CME’s design, one contract covers 730 GPU-hours. One GPU-hour is one GPU for one hour. Each contract settles in cash against Silicon Data’s rental-price index for the relevant chip. The change from the futures price at entry to the final index price determines the total gain or loss. The rental agreement determines access to the cluster. [CME contract specifications](https://www.cmegroup.com/markets/energy/power/compute-futures.html)
 
-Under CME’s proposal, each contract covers 730 GPU-hours. One GPU-hour means one GPU for one hour. Silicon Data’s rental-price index gives a benchmark hourly rate for each chip. The contract settles in cash. The difference between the agreed price and the final index rate determines the cash gain or loss. The team still books its cluster with a provider. [CME contract specifications](https://www.cmegroup.com/markets/energy/power/compute-futures.html)
+## A matching hedge can keep a $2.19 million training budget intact
 
-## The buyer has a budget. The provider has hours to sell.
+Suppose the lab expects to use 730,000 H100 GPU-hours next quarter. At $3 per hour, it budgets $2.19 million. Booking before its data is ready could leave it paying for unused hours. Waiting leaves the rental rate open. The lab could buy 1,000 contracts at $3 per GPU-hour to cover the expected quantity.
 
-Suppose a team expects to rent 730,000 H100 GPU-hours at $3 per hour. Its budget is $2.19 million, but the start date depends on when its data is ready. If the team books early, it risks paying for hours it cannot use. If it waits, the rental rate can increase.
+A provider expecting to rent out the same quantity could independently sell 1,000 contracts at $3. Assume both parties rent the full quantity in the contract month and their rental rates match the final index price.
 
-A provider has already paid for GPUs, networking, and power. It can estimate the hours it will have available next quarter. It still faces the risk that rental rates will decrease before it sells those hours.
+The futures cover 1,000 contracts × 730 GPU-hours = 730,000 GPU-hours. At $3 per hour, the lab budgets 730,000 × $3 = $2,190,000.
 
-At $3 per hour, the team could buy 1,000 contracts to cover its expected use. A provider that expects to rent out the same number of hours could sell 1,000 contracts at that price. Each could trade separately. Suppose customers rent all 730,000 hours in the contract month and both parties’ rental rates match the final index rate.
-
-| Final hourly rate | Team that buys futures | Provider that sells futures |
+| Calculation | If the rate rises to $4.50 | If the rate falls to $2 |
 |---|---|---|
-| $4.50 | The team pays $3.285 million for the rental and gains $1.095 million on futures. | The provider earns $3.285 million from rentals and loses $1.095 million on futures. |
-| $2 | The team pays $1.46 million for the rental and loses $730,000 on futures. | The provider earns $1.46 million from rentals and gains $730,000 on futures. |
+| Rental bill the lab pays the provider | 730,000 × $4.50 = $3,285,000 | 730,000 × $2 = $1,460,000 |
+| Change in price per GPU-hour | $4.50 − $3 = $1.50 increase | $3 − $2 = $1 decrease |
+| Futures gain or loss on 730,000 GPU-hours | 730,000 × $1.50 = $1,095,000. The lab gains this amount. The provider loses it. | 730,000 × $1 = $730,000. The lab loses this amount. The provider gains it. |
+| Lab’s cost after futures | $3,285,000 − $1,095,000 = **$2,190,000** | $1,460,000 + $730,000 = **$2,190,000** |
+| Provider’s receipts after futures | $3,285,000 − $1,095,000 = **$2,190,000** | $1,460,000 + $730,000 = **$2,190,000** |
 
-At either rate, the team spends $2.19 million after it includes the futures gain or loss. The provider receives the same amount from rentals and futures together. Both figures exclude fees and financing costs.
+These totals exclude fees and financing costs.
 
-## The rate the team can get
+## The lab still pays for the particular cluster its job needs
 
-Suppose the index settles at $4.50 per hour, but the only suitable cluster costs $5 per hour. The team still gains $1.095 million on futures. Its rental bill is $3.65 million, so its effective cost is $2.555 million. The 50-cent difference per GPU-hour leaves the team $365,000 over budget. Traders call this *basis risk* because the team’s rental rate and the index can change by different amounts.
+Suppose the index settles at $4.50, but the only suitable cluster costs $5 per GPU-hour. The lab pays $3.65 million for the rental and gains $1.095 million on its futures. That leaves a net cost of $2.555 million. The 50-cent gap on 730,000 hours puts the run $365,000 over budget. The possibility that the lab’s rental rate and the index move differently is called *basis risk*.
 
-The team also has to estimate which chip it will use and when. If the start date slips a month, the contract still settles against the original month’s index. If the team switches to B200s, its H100 contract still tracks H100 prices. Futures can protect part of the budget while the team waits to book. Access to a suitable cluster depends on the rental agreement.
+Timing and chip choice also affect the match. If the data arrives a month late, the hedge settles against the earlier month. If the job moves to B200s, the original contracts still track H100 rates.
 
-## The hours the provider can sell
+## The provider still needs customers for the hours it hedges
 
-Suppose the index and the provider’s rental rate stay at $3 per hour, but customers rent only half the expected hours. The provider earns $1.095 million from rentals. The futures produce no gain because the index settles at the agreed price. The provider still bears the cost of idle GPUs.
+Suppose customers book only half the expected hours and pay $3 per GPU-hour. They book 730,000 ÷ 2 = 365,000 GPU-hours. The provider collects 365,000 × $3 = $1,095,000 in rent. It sold futures at $3, and the index settles at $3. The price change is $0 per hour, so the futures pay 730,000 × $0 = $0. The other 365,000 hours earn no rent, and the provider still carries the cost of the idle GPUs.
 
-For other hours, the provider may already have a customer at a fixed price. Under a take-or-pay agreement, the customer generally pays for the committed capacity even if it uses fewer hours, subject to the agreement’s terms. If the provider sells futures on those hours and the index increases, the provider loses money on futures. The customer still pays the fixed rate.
+Now suppose a take-or-pay agreement requires the customer to pay $3 for all 730,000 GPU-hours. Even if the customer uses half, it owes 730,000 × $3 = $2,190,000. What if the provider also sells futures at $3 on all those hours and the index rises to $4.50? The provider loses $4.50 − $3 = $1.50 per hour on futures, or 730,000 × $1.50 = $1,095,000. After that loss, it keeps $2,190,000 − $1,095,000 = $1,095,000 before costs.
 
-Oracle’s financial statements illustrate why the terms matter. Oracle defines *remaining performance obligations* as contracted revenue it has yet to recognize. A planner needs the pricing and renewal terms of the underlying agreements to identify hours still exposed to rental-price changes. [Oracle FY2026 annual report](https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm)
-
-For both sides, the practical decision is how many hours to hedge. For the team, that depends on how confidently it can forecast the chip, the month, and the length of the job. For the provider, it depends on how many hours customers will rent and which of those hours still have an open price.
+Oracle reports *remaining performance obligations*, the contracted revenue it has yet to recognize. To estimate how many GPU-hours still face a price change, a planner needs the terms of the rental agreements. Suppose customers commit to 365,000 of the provider’s 730,000 hours at a fixed rate for the month. That leaves 730,000 − 365,000 = 365,000 hours whose rental rate can still change that month. For the committed hours, the next question is when the fixed rate expires. [Oracle FY2026 annual report](https://www.sec.gov/Archives/edgar/data/1341439/000119312526277521/orcl-20260531.htm)
